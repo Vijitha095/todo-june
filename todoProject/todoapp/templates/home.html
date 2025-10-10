@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+<title>{% block title %}home page{% endblock %}</title>
+
+{% block content %}
+
+ {% if messages %}
+        {% for i in messages %}
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+          <strong>{{i}}</strong> 
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+{% endif %}
+
+
+
+{% if msg %}
+<h4>No todos</h4>
+{% else %}
+
+<table class="table table-bordered">
+    <tr>
+        <th>Title</th>
+        <th>Content</th>
+        <th>Added date</th>
+        <th>Due date</th>
+        <th>Status</th>
+        <th></th>
+    </tr>
+    {% for todo in todos %}
+    <tr>
+        <td>{{todo.title}}</td>
+        <td>{{todo.content}}</td>
+        <td>{{todo.added_date}}</td>
+        <td>{{todo.due_date}}</td>
+        <td>{{todo.status}}</td>
+        <td>
+            <a href="{% url 'delete_view' todo.id %}" class="btn btn-danger">Delete</a>
+            <a href="{% url 'edit_view' todo.id %}" class="btn btn-info">Update</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+{% endblock %}

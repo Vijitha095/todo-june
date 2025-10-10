@@ -22,4 +22,9 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('reg',views.UserRegisterView.as_view(),name="reg_view"),
     path('',views.UserLoginView.as_view(),name="log_view"),
+    path('home',views.HomeView.as_view(),name="home_view"),
+    path('create',views.TodoCreateView.as_view(),name="create_view"),
+    path('delete/<int:id>',views.TodoDeleteView.as_view(),name="delete_view"),
+    path('edit/<int:id>',views.TodoEditView.as_view(),name="edit_view"),
+    path('logout',views.LogoutView.as_view(),name="logout_view")
 ]

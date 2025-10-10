@@ -1,0 +1,10 @@
+blogapp
+register
+login-reader-readerhome-blog-list,comment,comments-list,
+writer-profile-filter,comments,delete,update
+
+user-u1,u2
+blog-title,description,image,user-FK
+comment-comment,blog-FK,user-FK
+
+usename,password,usertype
